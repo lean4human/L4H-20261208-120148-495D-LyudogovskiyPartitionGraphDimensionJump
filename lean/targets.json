@@ -24,6 +24,30 @@
           "value": "这个最优上界衡量一次单位转移能跨越多远的局部维数层。它限制了可以由边相连的层，并有一族边恰好跨过一个中间层级。"
         }
       },
+      "review": {
+        "boundary_cases": "Size one has no edges and has a dimension-zero singleton. A virtual zero recipient and an exhausted donor are supported. The finite clique search always includes the singleton through the vertex.",
+        "correspondence": {
+          "conclusion": "The least numeric uniform upper bound is 2. The frozen proposition requires validity of 2 and its sharpness.",
+          "correspondence": "Nat.Partition n is the partition domain. Multiset transfer represents reordering by forgetting order. The powerset with the pairwise edge test gives every clique. Finset.sup over the cliques containing the endpoint gives dimloc. Integer subtraction and IsLeast express the sharp uniform bound.",
+          "definitions": "Vertices are all integer partitions of a fixed positive n, edges are nontrivial unit transfers, and local dimension is the largest dimension of a simplex through the vertex in the clique complex.",
+          "hypotheses": "The absolute difference is evaluated on every edge of each G_n for n ≥ 1. No restriction on the endpoint layers is assumed.",
+          "reviewer": "site-review-DtjxbpDYdj_NtlKsFIycKPrhfL9BDEKOJ_DfjdpAPYg",
+          "scope": "The uniform interpretation is explicit in arXiv:2603.23228v1 Problem 6.4(iii), p. 13. The question covers all edges. Layer thresholds, first-occurrence families, fixed-size spectrum gaps, and consecutive-layer interface statistics are separate questions.",
+          "source_statement": "arXiv:2603.29988v1 §8.3, Problem 8.4, printed p. 21, asks how much the local simplex dimension can change on one edge. §§2.1–2.2, p. 4, define the objects. Section 5.5, p. 16, identifies the general cross-layer edge question."
+        },
+        "dependencies": "The mathematical definitions are in §§2.1–2.2 of arXiv:2603.29988v1 and §2 of arXiv:2603.18696v1. The Lean target uses only its three Mathlib imports. A separate proof imports the fixed TrureTuring theorem.",
+        "domains": "Positive sizes in ℕ, two vertices in Nat.Partition n, finite subsets of this partition set, and uniform upper bounds in ℤ.",
+        "evidence": {
+          "audit_sha256": "f7886023c994d181a108343d52af46772240c0654e2ee261c4ebd484e5c3fe61",
+          "owner_pull_request": 1,
+          "proposal_sha256": "442130580356b6d70ca0c6d167b01cfc5af77a55873e6a02e409a9bd32b7ba55"
+        },
+        "nonvacuity": "Size two has an edge. The size-eleven edge from (4,4,2,1) to (4,4,3) has jump two by the independently compiled fixed theorem.",
+        "preparer": "site-publication-a94058454c0da7d26b5b56b6e07fac57e59b6ed1",
+        "reviewer": "site-review-DtjxbpDYdj_NtlKsFIycKPrhfL9BDEKOJ_DfjdpAPYg",
+        "source_sha256": "8c3c796866d9649d3fd49ff2dc9198a43afa1fcb367016e6cc5800d364e2acd0",
+        "target_digest": "dd0f9fd8405f824d0866faa7562dba3a74a1912011c3ef8e4083dd903fa13043"
+      },
       "source": {
         "authors": [
           "Fedor B. Lyudogovskiy"
@@ -34,7 +58,7 @@
         "revision": "a94058454c0da7d26b5b56b6e07fac57e59b6ed1",
         "sha256": "8c3c796866d9649d3fd49ff2dc9198a43afa1fcb367016e6cc5800d364e2acd0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "dd0f9fd8405f824d0866faa7562dba3a74a1912011c3ef8e4083dd903fa13043"
     }
   }
