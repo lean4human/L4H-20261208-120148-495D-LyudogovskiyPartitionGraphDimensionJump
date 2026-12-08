@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-120148-495D-LyudogovskiyPartitionGraphDimensionJump",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $G_n$ be the graph of the integer partitions of $n$. Write $d(\\lambda)$ for the maximum dimension of a simplex containing $\\lambda$ in the clique complex of $G_n$. Determine the least uniform upper bound on $|d(\\lambda)-d(\\mu)|$ over all $n\\ge 1$ and all edges $\\lambda\\sim\\mu$ of $G_n$. Is this bound $2$?",
+          "title": "Lyudogovskiy’s Problem 8.4 on the local simplex dimension jump in the partition graph",
+          "value": "The sharp bound measures how far one unit transfer can move between local dimension layers. It restricts the pairs of layers that can meet along an edge and gives a family in which one edge skips one layer."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，设 $G_n$ 为 $n$ 的整数分拆图。记 $d(\\lambda)$ 为 $G_n$ 的团复形中包含顶点 $\\lambda$ 的单纯形的最大维数。求遍历所有 $n\\ge 1$ 及 $G_n$ 的所有边 $\\lambda\\sim\\mu$ 时，$|d(\\lambda)-d(\\mu)|$ 的最小统一上界。这个上界是否为 $2$？",
+          "title": "Lyudogovskiy 的问题 8.4：整数分拆图上的局部单纯形维数跳跃",
+          "value": "这个最优上界衡量一次单位转移能跨越多远的局部维数层。它限制了可以由边相连的层，并有一族边恰好跨过一个中间层级。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Fedor B. Lyudogovskiy"
+        ],
+        "locator": "arXiv:2603.29988v1, §8.3, Problem 8.4, p. 21. The graph and dimension are defined in §§2.1–2.2, p. 4. arXiv:2603.23228v1, Problem 6.4(iii), p. 13, asks the earlier uniform boundedness question.",
+        "path": "README.md",
+        "prior_credit": "Fedor B. Lyudogovskiy posed the boundedness question on 24 March 2026 and asked for bounds on 31 March 2026. The later paper cites his local dimension formula in §2.4, Theorem 2.1. TrureTuring’s D5/S3/Combinatorics/Partitions/LyudogovskiyDimensionJump.result at 319003fd4fb142c40fd66dcc33ac1295944461b1 proves the uniform bound 2 and an attaining family at every size 3k − 1 for k ≥ 4.",
+        "revision": "a94058454c0da7d26b5b56b6e07fac57e59b6ed1",
+        "sha256": "8c3c796866d9649d3fd49ff2dc9198a43afa1fcb367016e6cc5800d364e2acd0"
+      },
+      "state": "preparing",
+      "target_digest": "dd0f9fd8405f824d0866faa7562dba3a74a1912011c3ef8e4083dd903fa13043"
+    }
+  }
 }
