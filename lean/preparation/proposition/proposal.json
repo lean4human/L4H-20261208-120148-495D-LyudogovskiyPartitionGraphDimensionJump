@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $G_n$ be the graph of the integer partitions of $n$.",
+      "id": "positive-partitions",
+      "lean_fragment": "∀ (n : ℕ), 0 < n → ∀ p q : Nat.Partition n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two distinct partitions are adjacent when one is obtained from the other by moving one unit from a donor part to a distinct part occurrence, allowing a new part by transfer to a virtual zero recipient.",
+      "id": "nontrivial-unit-transfer",
+      "lean_fragment": "p ≠ q ∧ ∃ (remaining : Multiset ℕ) (a b : ℕ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A simplex is a clique and has dimension one less than its cardinality.",
+      "id": "dimension-through-vertex",
+      "lean_fragment": "((cliques n).filter (p ∈ ·)).sup (fun s => s.card - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine the least uniform upper bound on $|d(\\lambda)-d(\\mu)|$ over all $n\\ge 1$ and all edges $\\lambda\\sim\\mu$ of $G_n$. Is this bound $2$?",
+      "id": "least-uniform-bound",
+      "lean_fragment": "IsLeast {bound : ℤ | ∀ (n : ℕ), 0 < n → ∀ p q : Nat.Partition n, LyudogovskiyJump.adjacent p q →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a94058454c0da7d26b5b56b6e07fac57e59b6ed1",
+  "reading": {
+    "en": {
+      "contribution": "The proposition gives the exact least uniform bound across all positive sizes using native transfers and the finite cliques through each endpoint.",
+      "credit": "Fedor B. Lyudogovskiy raised uniform boundedness in arXiv:2603.23228v1, Problem 6.4(iii), and asked for bounds in arXiv:2603.29988v1, Problem 8.4. TrureTuring established the sharp bound and an attaining family at commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "motivation": "One unit transfer may cross simplex dimension layers. A sharp uniform bound determines the largest possible difference across an edge as the partition size varies.",
+      "statement": "For each positive integer $n$, let $G_n$ be the graph of the integer partitions of $n$. Write $d(\\lambda)$ for the maximum dimension of a simplex containing $\\lambda$ in the clique complex of $G_n$. Determine the least uniform upper bound on $|d(\\lambda)-d(\\mu)|$ over all $n\\ge 1$ and all edges $\\lambda\\sim\\mu$ of $G_n$. Is this bound $2$?",
+      "title": "Lyudogovskiy’s Problem 8.4 on the local simplex dimension jump in the partition graph"
+    },
+    "zh": {
+      "contribution": "以整数分拆的单位转移和包含固定顶点的有限团定义局部维数，将最小统一上界写成 Lean 命题。",
+      "credit": "Fedor B. Lyudogovskiy 在 arXiv:2603.23228v1 的问题 6.4(iii) 问是否统一有界，在 arXiv:2603.29988v1 的问题 8.4 问可给出怎样的界。TrureTuring 在提交 319003fd4fb142c40fd66dcc33ac1295944461b1 证明了最优界及取等族。",
+      "motivation": "一次单位转移可以跨越局部单纯形维数层。最小统一上界给出遍历全部正整数大小和全部边时可能出现的最大维数差。",
+      "statement": "对每个正整数 $n$，设 $G_n$ 为 $n$ 的整数分拆图。记 $d(\\lambda)$ 为 $G_n$ 的团复形中包含顶点 $\\lambda$ 的单纯形的最大维数。求遍历所有 $n\\ge 1$ 及 $G_n$ 的所有边 $\\lambda\\sim\\mu$ 时，$|d(\\lambda)-d(\\mu)|$ 的最小统一上界。这个上界是否为 $2$？",
+      "title": "Lyudogovskiy 的问题 8.4：整数分拆图上的局部单纯形维数跳跃"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-120148-495D-LyudogovskiyPartitionGraphDimensionJump",
+  "review_scope": {
+    "boundary_cases": "Size one has no edges and has a dimension-zero singleton. A virtual zero recipient and an exhausted donor are supported. The finite clique search always includes the singleton through the vertex.",
+    "correspondence": {
+      "conclusion": "The least numeric uniform upper bound is 2. The frozen proposition requires validity of 2 and its sharpness.",
+      "correspondence": "Nat.Partition n is the partition domain. Multiset transfer represents reordering by forgetting order. The powerset with the pairwise edge test gives every clique. Finset.sup over the cliques containing the endpoint gives dimloc. Integer subtraction and IsLeast express the sharp uniform bound.",
+      "definitions": "Vertices are all integer partitions of a fixed positive n, edges are nontrivial unit transfers, and local dimension is the largest dimension of a simplex through the vertex in the clique complex.",
+      "hypotheses": "The absolute difference is evaluated on every edge of each G_n for n ≥ 1. No restriction on the endpoint layers is assumed.",
+      "reviewer": "site-review-DtjxbpDYdj_NtlKsFIycKPrhfL9BDEKOJ_DfjdpAPYg",
+      "scope": "The uniform interpretation is explicit in arXiv:2603.23228v1 Problem 6.4(iii), p. 13. The question covers all edges. Layer thresholds, first-occurrence families, fixed-size spectrum gaps, and consecutive-layer interface statistics are separate questions.",
+      "source_statement": "arXiv:2603.29988v1 §8.3, Problem 8.4, printed p. 21, asks how much the local simplex dimension can change on one edge. §§2.1–2.2, p. 4, define the objects. Section 5.5, p. 16, identifies the general cross-layer edge question."
+    },
+    "dependencies": "The mathematical definitions are in §§2.1–2.2 of arXiv:2603.29988v1 and §2 of arXiv:2603.18696v1. The Lean target uses only its three Mathlib imports. A separate proof imports the fixed TrureTuring theorem.",
+    "domains": "Positive sizes in ℕ, two vertices in Nat.Partition n, finite subsets of this partition set, and uniform upper bounds in ℤ.",
+    "nonvacuity": "Size two has an edge. The size-eleven edge from (4,4,2,1) to (4,4,3) has jump two by the independently compiled fixed theorem.",
+    "preparer": "site-publication-a94058454c0da7d26b5b56b6e07fac57e59b6ed1",
+    "reviewer": "site-review-DtjxbpDYdj_NtlKsFIycKPrhfL9BDEKOJ_DfjdpAPYg",
+    "source_sha256": "8c3c796866d9649d3fd49ff2dc9198a43afa1fcb367016e6cc5800d364e2acd0",
+    "target_digest": "dd0f9fd8405f824d0866faa7562dba3a74a1912011c3ef8e4083dd903fa13043"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Fedor B. Lyudogovskiy"
+    ],
+    "locator": "arXiv:2603.29988v1, §8.3, Problem 8.4, p. 21. The graph and dimension are defined in §§2.1–2.2, p. 4. arXiv:2603.23228v1, Problem 6.4(iii), p. 13, asks the earlier uniform boundedness question.",
+    "path": "README.md",
+    "prior_credit": "Fedor B. Lyudogovskiy posed the boundedness question on 24 March 2026 and asked for bounds on 31 March 2026. The later paper cites his local dimension formula in §2.4, Theorem 2.1. TrureTuring’s D5/S3/Combinatorics/Partitions/LyudogovskiyDimensionJump.result at 319003fd4fb142c40fd66dcc33ac1295944461b1 proves the uniform bound 2 and an attaining family at every size 3k − 1 for k ≥ 4.",
+    "revision": "a94058454c0da7d26b5b56b6e07fac57e59b6ed1",
+    "sha256": "8c3c796866d9649d3fd49ff2dc9198a43afa1fcb367016e6cc5800d364e2acd0"
+  },
+  "source_digest": "8c3c796866d9649d3fd49ff2dc9198a43afa1fcb367016e6cc5800d364e2acd0",
+  "sources": {
+    "README.md": {
+      "sha256": "8c3c796866d9649d3fd49ff2dc9198a43afa1fcb367016e6cc5800d364e2acd0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.Enumerative.Partition.YoungDiagram\nimport Mathlib.Combinatorics.SimpleGraph.Clique\nimport Mathlib.Data.Finset.Powerset\n\n/-- A positive part contributes one occurrence. A zero part is omitted. -/\ndef LyudogovskiyJump.part (k : ℕ) : Multiset ℕ := if k = 0 then 0 else {k}\n\n/-- One unit moves from a donor of size `a + 1` to a separate occurrence of\nsize `b`. The choice `b = 0` starts a new part. Endpoints are distinct. -/\ndef LyudogovskiyJump.adjacent {n : ℕ} (p q : Nat.Partition n) : Prop :=\n  p ≠ q ∧ ∃ (remaining : Multiset ℕ) (a b : ℕ),\n    p.parts = {a + 1} + part b + remaining ∧\n    q.parts = part a + {b + 1} + remaining\n\n/-- All finite cliques of the partition graph. -/\nnoncomputable def LyudogovskiyJump.cliques (n : ℕ) : Finset (Finset (Nat.Partition n)) := by\n  classical\n  exact Finset.univ.powerset.filter\n    (fun s => (s : Set (Nat.Partition n)).Pairwise adjacent)\n\n/-- The largest simplex dimension among the cliques containing `p`. -/\nnoncomputable def LyudogovskiyJump.localDimension {n : ℕ} (p : Nat.Partition n) : ℕ :=\n  ((cliques n).filter (p ∈ ·)).sup (fun s => s.card - 1)\n\n/-- Problem 8.4. The least upper bound over all positive sizes and all edges is two. -/\ndef wishpool_target_prop : Prop :=\n  IsLeast {bound : ℤ | ∀ (n : ℕ), 0 < n → ∀ p q : Nat.Partition n, LyudogovskiyJump.adjacent p q →\n    |(LyudogovskiyJump.localDimension p : ℤ) - (LyudogovskiyJump.localDimension q : ℤ)| ≤ bound} 2\n",
+    "state": "preparing",
+    "target_digest": "dd0f9fd8405f824d0866faa7562dba3a74a1912011c3ef8e4083dd903fa13043"
+  },
+  "target_id": "proposition"
+}
