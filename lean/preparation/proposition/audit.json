@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Size 1 is included and size 0 is excluded.",
+      "clause": "positive-partitions",
+      "conclusion": "Every partition of every positive n belongs to the vertex domain.",
+      "definitions": "Nat.Partition n represents a multiset of positive natural parts with sum n.",
+      "dependencies": "Sections 2.1–2.2 of arXiv:2603.29988v1 and Mathlib Nat.Partition.",
+      "hypotheses": "The condition 0 < n is applied before the vertex and edge quantifiers.",
+      "nonvacuity": "The size-one partition exists. The edge condition is vacuous at size one, while size eleven has a verified attaining edge.",
+      "quantifiers": "The graph index ranges over all positive natural numbers and both vertices have the same index n.",
+      "scope_and_credit": "Fedor B. Lyudogovskiy defines the family G_n in §2.1 and poses Question 8.4 in §8.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "b = 0 creates a part of size one. a = 0 erases a donor of size one. Equal resulting partitions are excluded.",
+      "clause": "nontrivial-unit-transfer",
+      "conclusion": "The adjacency predicate is precisely a nontrivial unit transfer. Reversing a transfer interchanges a and b and uses the same residual multiset.",
+      "definitions": "The two summands remove distinct occurrences even if donor and recipient have the same positive size. Subtract one from the donor a+1 and add one to the recipient b, leaving remaining unchanged. Multisets account for reordering.",
+      "dependencies": "See arXiv:2603.29988v1 §2.1 and its cited arXiv:2603.18696v1 §2, which explicitly allows a new row of length zero. Lean verified equality with the fixed upstream graph adjacency and its one-cell Young diagram characterization.",
+      "hypotheses": "Endpoints are distinct and belong to Nat.Partition n. A donor has positive size and b may be zero.",
+      "nonvacuity": "At n = 2 the transfer from (2) to (1,1) and its reverse are edges.",
+      "quantifiers": "The edge implication applies to all p and q. The residual multiset and donor and recipient sizes are existential witnesses.",
+      "scope_and_credit": "The transfer convention follows Lyudogovskiy’s partition graph. The target ranges over all transfers, as in §5.5 and Problem 8.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty clique cannot contain p, so card - 1 implements the ordinary simplex dimension for all cliques used. A singleton has dimension zero.",
+      "clause": "dimension-through-vertex",
+      "conclusion": "The finite supremum is the maximum clique cardinality through p minus one, which equals dimloc(p) in §2.2.",
+      "definitions": "Finset.univ.powerset supplies every finite subset and Set.Pairwise selects cliques by requiring edges between distinct vertices.",
+      "dependencies": "arXiv:2603.29988v1 §2.2 and the Mathlib partition, powerset and clique APIs. Lean checked equality with upstream localDimension.",
+      "hypotheses": "Membership in the filtered collection requires p in the clique.",
+      "nonvacuity": "The singleton {p} always belongs to the filtered collection.",
+      "quantifiers": "For a fixed vertex p the maximum is over all cliques in G_n containing p.",
+      "scope_and_credit": "This is Lyudogovskiy’s local invariant. Section 2.4 gives a capacity formula for one vertex.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The proof uses the n = 11 edge between (4,4,2,1) and (4,4,3), whose dimensions are 4 and 2. Sizes without edges impose no inequality.",
+      "clause": "least-uniform-bound",
+      "conclusion": "IsLeast requires both that 2 is a uniform upper bound and that every uniform upper bound is at least 2.",
+      "definitions": "Each dimension is coerced to ℤ before subtracting, and the absolute value applies to that signed difference.",
+      "dependencies": "Problem 8.4 in arXiv:2603.29988v1, its uniform-boundedness predecessor Problem 6.4(iii) in arXiv:2603.23228v1, and the fixed TrureTuring declaration D5.S3.Combinatorics.Partitions.LyudogovskiyDimensionJump.result.",
+      "hypotheses": "The edge condition is the native adjacency and imposes no condition on the layers of the endpoints.",
+      "nonvacuity": "The witness attains 2, so the sharp answer also holds over real upper bounds. The pinned theorem verifies the family for all k ≥ 4.",
+      "quantifiers": "A single integer bound must work for all positive n and all edges of G_n. IsLeast compares with every integer uniform upper bound.",
+      "scope_and_credit": "Lyudogovskiy asks for bounds and leaves the cross-edge question open in the cited version. The value 2 is the formalized answer established by TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "442130580356b6d70ca0c6d167b01cfc5af77a55873e6a02e409a9bd32b7ba55",
+  "repository": "lean4human/L4H-20261208-120148-495D-LyudogovskiyPartitionGraphDimensionJump",
+  "reviewer_operation": "site-review-DtjxbpDYdj_NtlKsFIycKPrhfL9BDEKOJ_DfjdpAPYg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript captures all of Problem 8.4 as the sharp uniform edge-jump bound and preserves the author’s graph and clique definitions. Problem 6.4(iii) confirms the uniform quantifier. The value 2 is presented as the proposed answer. The two inequalities implicit in leastness are fully justified by a universal bound and an exactly attaining edge. Both the English and Chinese publication fields match the formalization. The source’s local formula and the later complete resolution have their respective author and repository credit.",
+  "source_digest": "8c3c796866d9649d3fd49ff2dc9198a43afa1fcb367016e6cc5800d364e2acd0",
+  "target_id": "proposition"
+}
